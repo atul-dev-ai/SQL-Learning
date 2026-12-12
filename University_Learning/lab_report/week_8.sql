@@ -7,17 +7,17 @@ INNER JOIN `Transport_Bookings` AS tb ON s.student_id = tb.student_id;
 SELECT s.student_id, s.student_name
 FROM `Students` AS s
 LEFT JOIN `Transport_Bookings` AS tb ON s.student_id = tb.student_id
-WHERE tb.student_id IS NULL;
+WHERE tb.student_id IS NOT NULL;
 
 SELECT *
 FROM `Students` AS s
 LEFT JOIN `Transport_Bookings` AS tb ON s.student_id = tb.student_id
-WHERE tb.student_id IS NULL;
+WHERE tb.student_id IS NOT NULL;
 
 SELECT *
 FROM `Transport_Bookings` AS tb
 RIGHT JOIN `Students` AS s ON s.student_id = tb.student_id
-WHERE tb.travel_date IS NULL;
+WHERE tb.travel_date IS NOT NULL;
 
 SELECT *
 FROM `Routes` NATURAL JOIN `Buses`;
