@@ -157,3 +157,19 @@ RIGHT JOIN books as b
 ON br.book_id = b.book_id
 WHERE br.book_id IS NULL;
 
+SELECT br.borrow_id, b.title, br.status
+FROM borrow_records AS br 
+INNER JOIN books AS b 
+ON br.book_id = b.book_id;
+
+SELECT m.member_name, m.department, b.title, br.status
+FROM `Members` AS m 
+INNER JOIN borrow_records AS br 
+ON m.member_id = br.member_id
+INNER JOIN books as b ON br.book_id = b.book_id
+WHERE br.status = 'Returned';
+
+SELECT m.member_id, br.book_id, br.borrow_date, br.status
+FROM `Members` as m
+LEFT JOIN borrow_records as br 
+ON m.member_id = br.member_id
