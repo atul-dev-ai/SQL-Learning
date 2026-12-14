@@ -1,3 +1,4 @@
+-- Active: 1787999216968@@127.0.0.1@3306@Course_Offer_22A2
 -- Parent Table
 CREATE TABLE Departments (
     Department_ID INT PRIMARY KEY,
@@ -25,3 +26,33 @@ CREATE TABLE Course_Enrollments (
     Semester VARCHAR(30),
     Foreign Key (Student_ID) REFERENCES Students(Student_ID)
 );
+
+ALTER TABLE `Course_Enrollments` ADD COLUMN Grade VARCHAR(5);
+
+CREATE TABLE Department (
+    department_id BIGINT PRIMARY KEY,
+    department_name VARCHAR(100) NOT NULL,
+    faculty_count INT,
+    building_name VARCHAR(100),
+    budget DECIMAL(12, 2)
+);
+
+CREATE TABLE Course (
+    course_id VARCHAR(10) PRIMARY KEY,
+    course_name VARCHAR(100) NOT NULL,
+    credit INT,
+    department_id BIGINT,
+    teacher_id INT,
+    FOREIGN KEY(department_id) REFERENCES Department(department_id)
+);
+
+CREATE TABLE Course_Enrollment (
+    Enrollment_id INT PRIMARY KEY,
+    student_id INT,
+    course_id VARCHAR(10),
+    semester VARCHAR(20),
+    FOREIGN KEY (course_id) REFERENCES Course(course_id)
+);
+
+ALTER TABLE `Course_Enrollment`
+ADD COLUMN grade VARCHAR(5);
