@@ -91,3 +91,9 @@ FROM `Members` AS m
 INNER JOIN borrow_records AS br ON m.member_id = br.member_id
 INNER JOIN books AS b ON br.book_id = b.book_id
 WHERE br.status = 'Borrowed';
+
+SELECT m.member_id, m.member_name
+FROM `Members` AS m
+LEFT JOIN borrow_records AS br ON m.member_id = br.member_id
+WHERE br.borrow_id IS NULL;
+
