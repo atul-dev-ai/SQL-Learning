@@ -97,3 +97,63 @@ FROM `Members` AS m
 LEFT JOIN borrow_records AS br ON m.member_id = br.member_id
 WHERE br.borrow_id IS NULL;
 
+SELECT member_id, member_name, fine_amount
+FROM `Members`
+WHERE fine_amount > (SELECT AVG(fine_amount) FROM `Members`);
+
+SELECT MAX(fine_amount)
+FROM `Members`
+WHERE fine_amount < (SELECT MAX(fine_amount) FROM `Members`);
+
+SELECT DISTINCT fine_amount
+FROM `Members`
+ORDER BY fine_amount DESC
+LIMIT 1 OFFSET 1;
+
+SELECT member_id, member_name
+FROM `Members`
+WHERE member_id IN (SELECT member_id FROM borrow_records);
+
+SELECT department,
+    COUNT(*) AS total_members,
+    SUM(fine_amount) as total_fine
+FROM `Members`
+GROUP BY department
+HAVING COUNT(*) =1;
+
+SELECT member_id,
+    COUNT(*) as total_borrows
+FROM borrow_records
+GROUP BY borrow_id
+HAVING COUNT(*) <= 1;
+
+-- inner join
+SELECT m.member_id, br.book_id, br.borrow_date
+FROM `Members` AS m
+INNER JOIN borrow_records AS br 
+ON m.member_id = br.member_id;
+
+-- left join
+SELECT m.member_name, br.book_id
+FROM `Members` AS m
+LEFT JOIN borrow_records AS br 
+ON m.member_id = br.member_id;
+
+SELECT m.member_id, m.member_name, br.book_id
+FROM `Members` AS m 
+LEFT JOIN borrow_records AS br 
+ON m.member_id = br.member_id
+WHERE br.borrow_id IS NULL;
+
+-- right join
+SELECT br.borrow_id, b.book_id, b.title
+FROM borrow_records AS br 
+RIGHT JOIN books as b 
+ON br.book_id = b.book_id;
+
+SELECT b.book_id, b.title
+FROM borrow_records as br 
+RIGHT JOIN books as b 
+ON br.book_id = b.book_id
+WHERE br.book_id IS NULL;
+
